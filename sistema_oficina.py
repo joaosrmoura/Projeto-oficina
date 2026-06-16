@@ -29,7 +29,7 @@ att_carro     = uic.loadUi(ui("atualizar_carro.ui"))
 att_servico   = uic.loadUi(ui("atualizar_servico.ui"))
 att_os        = uic.loadUi(ui("atualizar_os.ui"))
 
-# ── LOGIN ──────────────────────────────────────────────
+# funcao de login
 def fazer_login():
     if login.txt_usuario.text() == "admin" and login.txt_senha.text() == "admin":
         login.hide()
@@ -37,7 +37,7 @@ def fazer_login():
     else:
         QtWidgets.QMessageBox.warning(None, "Erro", "Usuário ou senha incorretos!")
 
-# ── CLIENTES ───────────────────────────────────────────
+# funcoes clientes
 def listar_clientes():
     clientes.show()
     cursor = banco.cursor()
@@ -95,7 +95,7 @@ def deletar_cliente():
     banco.commit()
     listar_clientes()
 
-# ── CARROS ─────────────────────────────────────────────
+# funcoes carro
 def listar_carros():
     carros.show()
     cursor = banco.cursor()
@@ -161,7 +161,7 @@ def deletar_carro():
     banco.commit()
     listar_carros()
 
-# ── SERVIÇOS ───────────────────────────────────────────
+# funcoes servico
 def listar_servicos():
     servicos.show()
     cursor = banco.cursor()
@@ -215,7 +215,7 @@ def deletar_servico():
     banco.commit()
     listar_servicos()
 
-# ── ORDENS DE SERVIÇO ──────────────────────────────────
+# funcoes ordem de servico
 def listar_os():
     ordens.show()
     cursor = banco.cursor()
@@ -289,7 +289,7 @@ def deletar_os():
     banco.commit()
     listar_os()
 
-# ── CONEXÕES DOS BOTÕES ────────────────────────────────
+# conexao de todos os botoes
 login.btn_login.clicked.connect(fazer_login)
 
 inicial.btn_cliente.clicked.connect(listar_clientes)
